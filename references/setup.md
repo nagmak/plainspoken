@@ -8,7 +8,7 @@ Ask these three questions once, together. If the user asked a question, answer i
    - *Expert:* explain only what is particular to the project.
 2. **How should I use technical terms?**
    - *Plain words first* (default): say what a thing does, then give its name.
-   - *Standard terms:* use the usual technical names and skip the plain version. Still explain names that belong only to this project.
+   - *Standard terms:* use the usual technical names without defining them, unless you chose *Newer to this*. Still explain names that belong only to this project.
 3. **When a feature is too big for one review, what should I do?**
    - *Stop after each part* (default), so you can review it.
    - *Keep going,* with each part in its own commit.

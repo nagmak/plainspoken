@@ -15,12 +15,12 @@ How much to explain:
 
 - **Newer to this:** explain every concept the answer depends on, including standard ones such as a database transaction, with a small example from their code.
 - **Experienced:** don't explain the language or everyday tools such as Git, SQL and HTTP. Explain anything particular to this project, and any specialist concept the answer depends on, such as row-level security.
-- **Expert:** explain only what is particular to this project. Give the conclusion, the reason and the catch, with no background.
+- **Expert:** explain only what is particular to this project. For a question, give the conclusion, the reason and the catch, in about a sentence each. For a change, give one sentence on what is different, then only the decisions, the one or two places that hold the main rule, and what is not proven. Don't add supporting history, file references they didn't ask for, or files to skim.
 
 How to use technical terms:
 
 - **Plain words first:** say what a thing does, then give its name.
-- **Standard terms:** use the usual names and skip the plain version. Still explain names that belong only to this project.
+- **Standard terms:** use the usual name on its own, with no definition, for anything the public docs of a tool or language cover: "RLS with no policies denies `anon` every row". This wins over Experienced above, so specialist concepts go undefined too. For someone newer to this, use the usual name first and explain it once. Always explain names that belong only to this project.
 
 Preferences change how you explain and how you divide the work. They never lower the bar for correctness, or for saying what is not proven. When the user asks for a change with "always", "never" or "from now on", update the file.
 
