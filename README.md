@@ -1,6 +1,6 @@
 # plainspoken
 
-A skill for Claude Code that makes its explanations easier to read and its changes easier to review.
+A Claude Code skill for developers who have to review what Claude writes. It makes explanations easier to read and code changes easier to check.
 
 I built it because I kept getting reports I couldn't follow about code I was supposed to approve. Every fact in them was true, and I still didn't know what had changed or which file to open.
 
@@ -72,6 +72,7 @@ Treat these as examples, not a benchmark. Each is a single run on one Python pro
 
 - [ASD-STE100](https://www.asd-ste100.org/), the simplified English used in aircraft maintenance manuals: one topic per paragraph, one name per thing. This project isn't affiliated with it.
 - [Becoming a better writer in tech](https://blog.pragmaticengineer.com/becoming-a-better-writer-in-tech/) by Gergely Orosz: write for a specific reader and value their time.
+- [SimpleEnglish](https://github.com/AminBlg/SimpleEnglish) by AminBlg: don't use names you made up during the session. It's a good choice if you mainly want help writing documentation.
 - Paul Graham's essays on writing, especially [Write Like You Talk](https://www.paulgraham.com/talk.html).
 
 The skill was written with Claude and shaped by the replies that annoyed me most. If one of its replies annoys you, open an issue and paste it in.
