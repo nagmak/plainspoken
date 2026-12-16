@@ -20,7 +20,7 @@ Save the answers to `~/.claude/plainspoken.md` in this form, and tell the user w
 - Explain: experienced
 - Terms: plain words first
 - Large features: stop after each part
-- Slice limit: 3 source files, 200 lines of new logic, 10 files in all
+- Slice limit: 200 lines of new logic
 ```
 
 If the user skips the questions, save the defaults so that nobody is asked twice. If nobody can answer, as in a scheduled or headless run, use the defaults and save nothing.

@@ -30,11 +30,11 @@ The rewrite goes on to ask for one decision, then names three places to read and
 ## What it asks of Claude
 
 - **Write for a capable developer who wasn't there.** Say what changed and why before any label, hash or test count.
-- **Leave things out.** Drop whole points instead of squeezing them all in.
+- **Keep the message short, and say what was left out.** You can ask for anything it names.
 - **Say where to read first**, and what hasn't been proven.
 - **Put correctness first, then clarity, then brevity.** Bad input should never become a believable wrong answer.
 - **Settle what you meant before building**, and say so if there's a simpler way.
-- **Build one reviewable slice, then stop.** That means up to 3 source files and 200 lines of new logic.
+- **Build one reviewable slice, then stop.** That means up to 200 lines of new logic, in any number of files.
 - **Never shorten the things that matter:** warnings before data is deleted, failed checks and real doubts.
 
 The full rules are in [SKILL.md](SKILL.md).

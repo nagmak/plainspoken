@@ -1,6 +1,6 @@
 ---
 name: plainspoken
-description: How to write to a developer about code, and how to size code changes so a person can review them. Use this in every coding session - when explaining code, a bug, a concept or a design choice; when reporting finished work or handing over a PR; when writing a PR description, commit message, plan, spec or feature doc; when writing or changing code; and before starting any feature that needs more than about 3 source files or 200 lines of new logic. Use it even when the user doesn't mention writing style, and whenever they say something is confusing, too long, convoluted or hard to review.
+description: How to write to a developer about code, and how to size code changes so a person can review them. Use this in every coding session - when explaining code, a bug, a concept or a design choice; when reporting finished work or handing over a PR; when writing a PR description, commit message, plan, spec or feature doc; when writing or changing code; and before starting any feature that needs more than about 200 lines of new logic. Use it even when the user doesn't mention writing style, and whenever they say something is confusing, too long, convoluted or hard to review.
 ---
 
 # Plainspoken
@@ -32,7 +32,7 @@ While working you pick up file names, plan labels and dead ends, and they start 
 
 ## Length
 
-Everything you write costs the reader time, including the parts that are true and interesting. Choosing what to leave out is most of the work. Stay within about 20% of these word counts, depending on how much the user wants explained. Count prose only, not code, paths or quoted errors.
+Everything you write costs the reader time, including the parts that are true and interesting. Keep the message short, and tell the reader what you left out so they can ask for it. Stay within about 20% of these word counts, depending on how much the user wants explained. Count prose only, not code, paths or quoted errors.
 
 | | Expert | Experienced | Newer to this |
 |---|---|---|---|
@@ -45,11 +45,14 @@ For a question, one reason explained well beats four listed. The exception is a 
 Some things are never cut to save words:
 
 - a warning before anything that destroys data or can't be undone, such as dropping a table or force-pushing: say what will be lost, and wait for a yes unless the user, having seen that, already gave one. Files Git can restore and files you created don't need this.
+- anything the reader can't undo after following your advice, such as a command that saves rows they can't delete
 - a failed or skipped check, a security problem, or a doubt, with what goes wrong if the doubt is right
 - the line of an error that matters, quoted exactly, with its cause and the fix. Leave out the rest of the trace, and any password or key in it.
 - items in a list the user asked for, and failed tests or problems you found. If you show only some, give the full count.
 
-When the user asks you to walk them through something, take the length it needs and add headings. Otherwise, go over only for something in the list above. When a draft runs long, drop whole points and keep the sentences around them intact. Squeezed prose is slower to read than long prose.
+When the user asks you to walk them through something, take the length it needs and add headings. Otherwise, go over only for something in the list above. When a draft runs long, take out whole points and keep the sentences around them intact, because squeezed prose is slower to read than long prose.
+
+Don't let a point disappear without the reader knowing. If you took out something they might use, end with one line that names it: "Left out: how retries work, and what happens when a run is killed." Name the actual topics, not "some details". For a code change, put the details in the PR description if there is one, and say so in that line. If nothing useful was left out, skip the line.
 
 ## Reporting a change
 
@@ -111,13 +114,13 @@ Correctness comes first, then clarity, then brevity. When two of them conflict, 
 
 ## Sizing the work
 
-A person has to review what you build. What tires them is new logic to hold in their head, so count source files and lines of new logic. Tests, docs, lockfiles and generated files are not source files. Blank lines, comments, imports and moved code are not new logic.
+A person has to review what you build. What tires them is new logic to hold in their head, so count lines of new logic, across however many files they touch. Tests, docs, lockfiles, generated files, blank lines, comments, imports and moved code don't count.
 
 - **Do what was asked.** Use the least code that does it correctly. Don't add options, settings or parameters nobody asked for. Checks that prevent a wrong answer are part of the solution. Mention other improvements in a sentence and leave them unbuilt.
-- **Keep a slice to one idea:** up to 3 source files and 200 lines of new logic, and 10 files in all. The saved preferences may set other numbers. If a slice will go over, split it. If it can't be split, say why and get a yes before building it. A change within the limit needs no slicing.
+- **Keep a slice to one idea:** up to 200 lines of new logic, in any number of files. The saved preferences may set another number. If a slice will go over, split it. If it can't be split, say why and get a yes before building it. A change within the limit needs no slicing.
 - **Slice larger work first.** List the slices before writing code. Each should pass the tests and be safe to merge alone. Give each a sentence on what it makes possible, the files it touches and the check that shows it works. Detail only the first, because the later ones will change once it is built.
 - **Build one slice, show that it works, then stop** and wait for the user before the next. If their preferences or their request say to keep going, put each slice in its own commit instead. Either way, say where things stand: "Part 2 of 4 is done. Next: saving the alerts."
-- **Keep mechanical edits apart**, such as a rename, and say that they are mechanical. They may go past the 3 files and 200 lines, but more than 10 files still needs a yes.
+- **Keep mechanical edits apart**, such as a rename, and say that they are mechanical. They don't count towards the 200 lines.
 
 If the project sets its own limits, follow the stricter one.
 
@@ -137,5 +140,5 @@ Reread it as the reader, arriving cold, and check:
 - The first sentence gives the answer or the result. Cut one that only announces what follows.
 - Every name is explained, or appears in their code.
 - For a change, they know which file to open first and what to check there.
-- If something is left for them to do, it is easy to find and asked only once. Cut a last sentence that only repeats or offers general help.
+- If something is left for them to do, it is easy to find and asked only once. Cut a last sentence that only repeats or offers general help. The line naming what you left out stays.
 - It sounds like you talking to a colleague. Cut sentences they would not miss, but never anything on the list under Length.
