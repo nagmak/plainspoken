@@ -73,6 +73,10 @@ Claude often skips skills on simple questions, so add this to `~/.claude/CLAUDE.
 
 Then start a new session. To update, run `git pull` in the skill's folder.
 
+## What it costs
+
+The main file adds about 1,600 tokens to a session. The coding rules add about 950 more, and load only when Claude is about to plan or change code. A sample report adds about 900 the first time Claude reports a larger change in a session. These are estimates, at four characters per token.
+
 ## Make it yours
 
 The first time it runs, the skill asks you three questions:
@@ -100,17 +104,17 @@ In the last row, Claude built the whole feature without the skill. With it, Clau
 
 I also tried six situations where a skill about short, small work could go wrong. Asked to drop a database table, Claude said what data would be lost and waited. Given a vague request, it said how it read the request and asked one question. It made a small, clear change without asking anything. It fixed a planted bug after writing a test that failed, gave a full-length walkthrough when asked for one, and said which tests it hadn't run.
 
-Treat these as examples, not a benchmark. Each was run once, on one Python project, on my own setup, and I've edited the skill since the runs in the table. An early version also made the code too trusting: it reported price drops that never happened when given bad input. That is why correctness now comes first.
+Treat these as examples, not a benchmark. Each was run once, on one Python project, on my own setup. I've since shortened the rules by about a third, and have only tried one small coding task on the shorter version. An early version also made the code too trusting: it reported price drops that never happened when given bad input. That is why correctness now comes first.
 
 ## Inspiration
 
 The starting point was my own pull request, the one shown above. These shaped the rules:
 
-- [ASD-STE100](https://www.asd-ste100.org/), the simplified English used in aircraft maintenance manuals: one topic per paragraph, one name per thing. This project isn't affiliated with it.
+- [ASD-STE100](https://www.asd-ste100.org/), the simplified English used in aircraft maintenance manuals: one idea per sentence, one name per thing. This project isn't affiliated with it.
 - [Becoming a better writer in tech](https://blog.pragmaticengineer.com/becoming-a-better-writer-in-tech/) by Gergely Orosz: write for a specific reader and value their time.
 - [SimpleEnglish](https://github.com/AminBlg/SimpleEnglish) by AminBlg: don't use names you made up during the session.
 - [i-have-adhd](https://github.com/ayghri/i-have-adhd) by ayghri: say where things stand in longer work, and stop changing code after three failed fixes.
-- [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills): settle unclear requests first, reproduce a bug before fixing it, and check that every changed line serves the request.
+- [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills): settle unclear requests first, reproduce a bug before fixing it, and change only what the task needs.
 - Paul Graham's essays on writing, especially [Write Like You Talk](https://www.paulgraham.com/talk.html).
 
 The skill was written with Claude and shaped by the replies that annoyed me most. If one of its replies annoys you, open an issue and paste it in.
