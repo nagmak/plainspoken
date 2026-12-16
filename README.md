@@ -34,7 +34,7 @@ The rewrite goes on to ask for one decision, then names three places to read and
 - **Say where to read first**, and what hasn't been proven.
 - **Put correctness first, then clarity, then brevity.** Bad input should never become a believable wrong answer.
 - **Settle what you meant before building**, and say so if there's a simpler way.
-- **Build one reviewable slice, then stop.** That means up to 200 lines of new logic, in any number of files.
+- **Build one reviewable part, then stop.** That means up to 200 lines of new logic, in any number of files.
 - **Never shorten the things that matter:** warnings before data is deleted, failed checks and real doubts.
 
 The full rules are in [SKILL.md](SKILL.md), and the coding rules are in [references/coding.md](references/coding.md).
