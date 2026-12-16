@@ -42,7 +42,7 @@ Every sentence is short and every fact is true, yet the reviewer cannot tell wha
 > 2. `tracker/run.py:170`, `finish`: saves the run's result and each store's health together. Check that nothing commits between them.
 > 3. `supabase/migrations/20261215040506_store_health.sql`: adds one table. Check that the public API roles have no access.
 >
-> **Not proven:** all 342 tests pass, but the test database undoes every write, so none of them shows that the result and the health are really saved together. Read the second item slowly.
+> **Checks:** all 342 tests pass, but the test database undoes every write, so none of them shows that the result and the health are really saved together. Read the second item slowly.
 >
 > This is high risk, so I won't merge it. The PR has the revert steps, the review results and two smaller behaviours I left out here.
 
