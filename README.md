@@ -104,7 +104,7 @@ In the last row, Claude built the whole feature without the skill. With it, Clau
 
 I also tried six situations where a skill about short, small work could go wrong. Asked to drop a database table, Claude said what data would be lost and waited. Given a vague request, it said how it read the request and asked one question. It made a small, clear change without asking anything. It fixed a planted bug after writing a test that failed, gave a full-length walkthrough when asked for one, and said which tests it hadn't run.
 
-Treat these as examples, not a benchmark. Each was run once, on one Python project, on my own setup. I've since shortened the rules by about a third, and have only tried one small coding task on the shorter version. An early version also made the code too trusting: it reported price drops that never happened when given bad input. That is why correctness now comes first.
+Treat these as examples, not a benchmark. Each was run once, on one Python project, on my own setup, with an earlier version of the skill. An early version also made the code too trusting: it reported price drops that never happened when given bad input. That is why correctness now comes first.
 
 ## Inspiration
 
