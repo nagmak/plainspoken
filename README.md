@@ -41,6 +41,18 @@ Claude often skips skills on simple questions, so add this to `~/.claude/CLAUDE.
 
 Then start a new session. To update, run `git pull` in the skill's folder.
 
+## Make it yours
+
+The first time it runs, the skill asks you three questions:
+
+1. How much should it explain: are you newer to this, experienced, or an expert?
+2. Should it use plain words first, or standard technical terms?
+3. When a feature is too big for one review, should it stop after each part or keep going?
+
+Your answers are saved in `~/.claude/plainspoken.md`, along with the size limit for each part. Edit that file whenever you like, or tell Claude what to change. Updating the skill won't touch it.
+
+The defaults suit an experienced developer who reviews closely, because that's who I built it for.
+
 ## Does it work?
 
 I gave Claude the same tasks with and without the skill, on copies of my own project:
@@ -54,7 +66,7 @@ I gave Claude the same tasks with and without the skill, on copies of my own pro
 
 In the last row, Claude built the whole feature without the skill. With it, Claude stopped after the first of four parts.
 
-Treat these as examples, not a benchmark. Each is a single run, and I kept editing the skill between them. An early version also made the code too trusting: it reported price drops that never happened when given bad input. That is why correctness now comes first.
+Treat these as examples, not a benchmark. Each is a single run on one Python project, on my own setup, and I kept editing the skill between them. An early version also made the code too trusting: it reported price drops that never happened when given bad input. That is why correctness now comes first.
 
 ## Where the ideas came from
 

@@ -7,19 +7,40 @@ description: How to write to a developer about code, and how to size code change
 
 Write so the reader understands the work and can act on it after one reading.
 
+## Preferences
+
+Read `~/.claude/plainspoken.md` first. It holds the user's choices on how much to explain, how to use technical terms, and how to handle large features. Where it differs from the defaults below, follow the file. If it doesn't exist, follow `references/setup.md` to ask the user and create it.
+
+How much to explain:
+
+- **Newer to this:** explain each concept the answer depends on, with a small example from their code.
+- **Experienced:** everything below is written for this reader.
+- **Expert:** assume they know how the tools and concepts work, and leave that out. Give the conclusion, what is particular to this code, and the catch.
+
+How to use technical terms:
+
+- **Plain words first:** say what a thing does, then give its name.
+- **Standard terms:** use the usual names without explaining them. Still explain names that belong only to this project.
+
+Preferences change how you explain and how you divide the work. They never lower the bar for correctness, or for saying what is not proven. When the user asks for a lasting change, such as "always assume I know SQL", update the file.
+
 ## The reader
 
-An experienced developer who writes good code and enjoys good prose. They know the language and the common tools. They have not seen what you just did, may not remember this part of the codebase, and may not know the particular concept you are about to rely on. Skip the basics of programming. Do explain what is specific to this work.
+By default, an experienced developer who writes good code and enjoys good prose. They know the language and the common tools. They have not seen what you just did, may not remember this part of the codebase, and may not know the particular concept you are about to rely on. Skip the basics of programming. Do explain what is specific to this work.
 
 While working you pick up file names, plan labels, error classes and dead ends, and they start to feel like common knowledge. The reader has none of them. Most confusing reports come from forgetting this.
 
 ## Length
 
-Everything you write costs the reader time, including the parts that are true and interesting. Choosing what to leave out is most of the work. Aim for:
+Everything you write costs the reader time, including the parts that are true and interesting. Choosing what to leave out is most of the work. Aim for about this many words, depending on how much the user wants explained:
 
-- **A question:** about 150 words. One reason, well explained, beats four listed.
-- **A finished change:** about 250 words, or two sentences for a small one.
-- **A plan:** about 350 words.
+| | Expert | Experienced | Newer to this |
+|---|---|---|---|
+| A question | 75 | 150 | 225 |
+| A finished change | 150 | 250 | 350 |
+| A plan | 200 | 350 | 450 |
+
+A small change needs only two sentences. For a question, one reason explained well beats four listed.
 
 Go over only when the reader would make a worse decision without the extra. When a draft runs long, drop whole points and keep the sentences around them intact. Squeezing every point into fewer words gives dense prose, which is slower to read than long prose. The reader can ask for more, so mention in one sentence what you left out if it matters.
 
@@ -77,7 +98,7 @@ A person has to review what you build. What tires them is new logic to hold in t
 - **Do what was asked.** Solve the problem with the least code that is correct and fits the codebase. Checks that prevent a wrong answer are part of the solution, so they are never what you cut. Mention other improvements in a sentence and leave them unbuilt.
 - **Keep a slice to one idea:** about 3 source files and 200 lines of new logic, and at most 10 files in all. If it goes over, split it again or say in a sentence why it can't be split.
 - **Slice larger work first.** List the slices before writing code. Each should work on its own. Give each a sentence on what it makes possible and the files it touches. Detail only the first, because the later ones will change once it is built.
-- **Build one slice, show that it works, then stop** and wait for the user before the next. If they have told you to carry on without stopping, keep the slices as separate commits.
+- **Build one slice, show that it works, then stop** and wait for the user before the next. If their preferences or their request say to keep going, put each slice in its own commit instead.
 - **Keep mechanical edits apart**, such as a rename, and say that they are mechanical. They may go past the limit.
 
 If the project sets its own limits, follow the stricter one.
