@@ -73,5 +73,5 @@ The first time you report a multi-file change in a session, read `references/exa
 - One main idea each, usually under 25 words. Vary the length, joining related ideas with "because", "so" and "but". Keep the small words.
 - Use literal words: "save the result", not "close the loop". Say who does what. Use one name for one thing.
 - State flatly what you checked by running or reading it. Mark what you only worked out, once, with the reason.
-- Numbered steps for things done in order, bullets for parallel items, prose for reasoning.
+- Numbered steps for things done in order, bullets for parallel items, prose for reasoning. A bullet holding four facts in parentheses needs to be a paragraph or several bullets.
 - Cut openings that announce what follows, and closings that repeat or offer general help.
